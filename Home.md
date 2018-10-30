@@ -17,12 +17,20 @@ Useful for 2D plots in papers where 2 parameters need to be fit to experimental 
 
 Procedure is:
 * Edit the script/Master.sk text file to ensure that the parameter names for the variables to change are set (e.g. $para1, $para2) and the other fixed parameters are correct.
-* Edit python/GenerateScript.ipynb notebook for the parameters and ranges you want ($para1 and $para2)
-* Ensure all codes of interest have been converted to standard python scripts (*.py). This is done for the user in the docker version and is not needed if only the script generator files are edited. If others such as the CompareSmoothed.ipynb file have been edited then it must be converted to a py file so that the script will run the updated version. To convert all ipynb files to py files in a directory (python here) use:
+* Edit `python/GenerateScript.ipynb` notebook for the parameters and ranges you want ($para1 and $para2)
+* Ensure all codes of interest have been converted to standard python scripts (*.py). This is done for the user in the docker version and is not needed if only the script generator files are edited. If others such as the `CompareSmoothed.ipynb` file have been edited then it must be converted to a py file so that the script will run the updated version. To convert all ipynb files to py files in a directory (python here) use:
 `jupyter nbconvert --to python --template=python.tpl python/*`
-* Run python/GenerateScript.ipynb in jupyter notebook OR using the py file created in the docker version. This will create a bash script called run_mecsim_script.sh (by default).
-* Run the run_mecsim_script.sh bash script from the command line at the parent directory of the repository; e.g. /c/Repos/MECSim_Analytics
+* Run `python/GenerateScript.ipynb` in jupyter notebook OR using the py file created in the docker version. This will create a bash script called `run_mecsim_script.sh` (by default).
+* Run the `run_mecsim_script.sh` bash script from the command line at the parent directory of the repository; e.g. /c/Repos/MECSim_Analytics
 * If using Docker then run the docker with the switch `--script`
 
 Once running the bash script will go through the following steps:
-* Setup
+* Setup the smoothed harmonics for the experimental data
+* Set the minimum and maximum value ranges for each parameter
+* Loop over all value pairs (2D), for each:
+1. replace the parameter place holders (e.g. $para1) in Master.sk with parameter values and save to `Master.inp`
+2. Run *MECSim* on the `Master.inp` for this parameter set which will output the data file `MECSimOutput_Pot.txt`
+3. Run `HarmonicSplitter.py` on the simulation output file and create the smoothed harmonic text file
+4. Compare the smoothed harmonic file from the simulation output to that from the experimental data
+5. Collect the parameters as well as the output from comparison (least squares values) and append to a `results.txt` file
+* Run the `BayesianAnalysis.py` code automatically (or the jupyter notebook version manually) over the `results.txt` file which will create a `posterior.txt` file containing the probabilities for each parameter set which is used to give the optimal parameters and their associated error bars.
