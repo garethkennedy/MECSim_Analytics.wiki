@@ -13,4 +13,12 @@ The analytics codes available in this github repository fall into two categories
 
 ## Setting up a grid script
 
-Useful for 
+Useful for 2D plots in papers where 2 parameters need to be fit to experimental data and the best fit along with the error bars is of interest.
+
+Procedure is:
+* Edit the script/Master.sk text file to ensure that the parameter names for the variables to change are set (e.g. $para1, $para2) and the other fixed parameters are correct.
+* Edit python/GenerateScript.ipynb notebook for the parameters and ranges you want ($para1 and $para2)
+* Ensure all codes of interest have been converted to standard python scripts (*.py)
+* Run python/GenerateScript.ipynb in jupyter notebook OR using the py file created in the docker version
+
+
