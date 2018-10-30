@@ -18,7 +18,8 @@ Useful for 2D plots in papers where 2 parameters need to be fit to experimental 
 Procedure is:
 * Edit the script/Master.sk text file to ensure that the parameter names for the variables to change are set (e.g. $para1, $para2) and the other fixed parameters are correct.
 * Edit python/GenerateScript.ipynb notebook for the parameters and ranges you want ($para1 and $para2)
-* Ensure all codes of interest have been converted to standard python scripts (*.py)
+* Ensure all codes of interest have been converted to standard python scripts (*.py). This is done for the user in the docker version and is not needed if only the script generator files are edited. If others such as the CompareSmoothed.ipynb file have been edited then it must be converted to a py file so that the script will run the updated version. To convert all ipynb files to py files in a directory (python here) use:
+`jupyter nbconvert --to python --template=python.tpl python/*`
 * Run python/GenerateScript.ipynb in jupyter notebook OR using the py file created in the docker version
 
 
