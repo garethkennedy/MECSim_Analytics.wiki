@@ -24,3 +24,5 @@ Procedure is:
 * Run the run_mecsim_script.sh bash script from the command line at the parent directory of the repository; e.g. /c/Repos/MECSim_Analytics
 * If using Docker then run the docker with the switch `--script`
 
+Once running the bash script will go through the following steps:
+* Setup
